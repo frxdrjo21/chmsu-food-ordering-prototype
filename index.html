@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickKanteen - CHMSU Campus Food Ordering UI</title>
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Role Switcher -->
+    <div class="demo-bar">
+        <div><strong>QuickKanteen UI Prototype</strong> (BSIS 2D - Group 4)</div>
+        <div class="demo-tabs">
+            <span>Switch View:</span>
+            <button class="active" onclick="switchRole('customer', this)">1. Customer Screen</button>
+            <button onclick="switchRole('vendor', this)">2. Vendor Dashboard</button>
+            <button onclick="switchRole('admin', this)">3. Admin Panel</button>
+        </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <header>
+        <div>
+            <h1>QuickKanteen</h1>
+            <span>CHMSU Campus Food Ordering & Delivery System</span>
+        </div>
+        <div id="user-greeting">Logged in as: <strong>Student (Dhanice)</strong></div>
+    </header>
+
+    <div class="container">
+        <!-- ==================== 1. CUSTOMER SCREEN ==================== -->
+        <div id="customer" class="screen active">
+            <input type="text" class="search-bar" placeholder="Search campus stalls or food (e.g., Campus Bite, Brewha, Potato Corner)...">
+            <div class="customer-layout">
+                <div>
+                    <h2>Campus Stalls & Menus</h2>
+                    <div class="grid-3">
+                        <!-- Stall 1 -->
+                        <div class="card">
+                            <h3>Campus Bite</h3>
+                            <p class="subtitle">Rice Meals & Snacks • Open</p>
+                            <div class="item-row">
+                                <span>Chicken Sisig w/ Rice</span><strong>₱65.00</strong>
+                            </div>
+                            <button class="btn btn-primary full-width" onclick="alert('Added Chicken Sisig to Cart!')">+ Add to Cart</button>
+                        </div>
+                        <!-- Stall 2 -->
+                        <div class="card">
+                            <h3>Brewha</h3>
+                            <p class="subtitle">Milk Tea & Iced Coffee • Open</p>
+                            <div class="item-row">
+                                <span>Okinawa Milk Tea (Large)</span><strong>₱55.00</strong>
+                            </div>
+                            <button class="btn btn-primary full-width" onclick="alert('Added Okinawa Milk Tea to Cart!')">+ Add to Cart</button>
+                        </div>
+                        <!-- Stall 3 -->
+                        <div class="card">
+                            <h3>Potato Corner</h3>
+                            <p class="subtitle">Flavored Fries • Open</p>
+                            <div class="item-row">
+                                <span>Jumbo Fries (Cheese/BBQ)</span><strong>₱75.00</strong>
+                            </div>
+                            <button class="btn btn-primary full-width" onclick="alert('Added Jumbo Fries to Cart!')">+ Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- Order Tracking Section -->
+                    <div class="card mt-24">
+                        <h3>Live Order Tracking</h3>
+                        <p class="tracking-info">Order #QK-1042 • Campus Bite (Pickup)</p>
+                        <div class="tracking-status">
+                            <span class="badge bg-preparing">Status: Preparing</span>
+                            <span class="text-sm">Estimated pickup in 5 mins. Pay cash upon pickup.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cart & Checkout -->
+                <div class="card fit-content">
+                    <h3>Your Cart</h3>
+                    <hr class="divider">
+                    <div class="item-row">
+                        <span>1x Chicken Sisig</span><span>₱65.00</span>
+                    </div>
+                    <div class="cart-item-last">
+                        <span>1x Okinawa Milk Tea</span><span>₱55.00</span>
+                    </div>
+                    <div class="mb-16">
+                        <label class="option-label">Order Option:</label><br>
+                        <select class="option-select">
+                            <option>Campus Pickup (Pay Cash)</option>
+                            <option>Room Delivery (+₱10.00)</option>
+                        </select>
+                    </div>
+                    <div class="total-row">
+                        <span>Total:</span><span>₱120.00</span>
+                    </div>
+                    <button class="btn btn-success full-width" onclick="alert('Order Placed! Status: Pending. Vendor notified.')">Confirm & Place Order</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 2. VENDOR DASHBOARD ==================== -->
+        <div id="vendor" class="screen">
+            <div class="flex-between">
+                <h2>Vendor Dashboard: Campus Bite</h2>
+                <button class="btn btn-primary" onclick="alert('Open Add Menu Item Modal')">+ Add New Food Item</button>
+            </div>
+            <div class="grid-3">
+                <div class="card"><h4>Today's Orders</h4><h2>24</h2></div>
+                <div class="card"><h4>Pending Orders</h4><h2 class="text-secondary">3</h2></div>
+                <div class="card"><h4>Daily Sales</h4><h2 class="text-success">₱1,850.00</h2></div>
+            </div>
+            <div class="card mt-24">
+                <h3>Incoming Order Queue (Flowchart 2 Process)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Status</th>
+                            <th>Vendor Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#QK-1045</td>
+                            <td>Juan Dela Cruz</td>
+                            <td>2x Chicken Sisig</td>
+                            <td><span class="badge bg-pending">Pending</span></td>
+                            <td>
+                                <button class="btn btn-success" onclick="alert('Order Accepted -> Status: Preparing')">Accept</button>
+                                <button class="btn btn-danger" onclick="alert('Order Rejected & Customer Notified')">Reject</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#QK-1042</td>
+                            <td>Dhanice Erasmo</td>
+                            <td>1x Chicken Sisig</td>
+                            <td><span class="badge bg-preparing">Preparing</span></td>
+                            <td>
+                                <button class="btn btn-primary" onclick="alert('Status: Ready -> Customer Notified!')">Mark Ready</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#QK-1039</td>
+                            <td>Maria Santos</td>
+                            <td>1x Burger Steak</td>
+                            <td><span class="badge bg-ready">Ready</span></td>
+                            <td>
+                                <button class="btn btn-success" onclick="alert('Payment Confirmed -> Status: Completed & Recorded in Sales')">Confirm Payment & Hand Over</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ==================== 3. ADMIN PANEL ==================== -->
+        <div id="admin" class="screen">
+            <h2>School Administration Panel (CHMSU)</h2>
+            <div class="grid-3">
+                <div class="card"><h4>Total Active Stalls</h4><h2>8 Stalls</h2></div>
+                <div class="card"><h4>Total Campus Sales (Today)</h4><h2 class="text-success">₱14,320.00</h2></div>
+                <div class="card"><h4>Registered Users</h4><h2>412 Students / Staff</h2></div>
+            </div>
+            <div class="card mt-24">
+                <h3>Stall Approval & Sales Monitoring</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Stall Name</th>
+                            <th>Owner</th>
+                            <th>Today's Sales</th>
+                            <th>Status</th>
+                            <th>Admin Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Campus Bite</td>
+                            <td>Pedro Reyes</td>
+                            <td>₱4,200.00</td>
+                            <td><span class="badge bg-ready">Approved</span></td>
+                            <td><button class="btn btn-danger" onclick="alert('Stall Suspended')">Block</button></td>
+                        </tr>
+                        <tr>
+                            <td>Brewha</td>
+                            <td>Ana Lim</td>
+                            <td>₱5,120.00</td>
+                            <td><span class="badge bg-ready">Approved</span></td>
+                            <td><button class="btn btn-danger" onclick="alert('Stall Suspended')">Block</button></td>
+                        </tr>
+                        <tr>
+                            <td>Talisay Fresh Buko</td>
+                            <td>Mark Gomez</td>
+                            <td>₱0.00</td>
+                            <td><span class="badge bg-pending">Pending Approval</span></td>
+                            <td><button class="btn btn-success" onclick="alert('Stall Approved!')">Approve Stall</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to external JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
